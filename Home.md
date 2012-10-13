@@ -1,0 +1,1 @@
+Welcome to the OS-X-Voodoo-PS2-Controller wiki!
