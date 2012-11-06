@@ -1,11 +1,11 @@
 As of version 1.7.2 of this VoodooPS2Controller.kext, I have added the capability to remap the keyboard based on scan codes as the keys are received.  This keyboard mapping happens deep within the interrupt service routine of the driver, so it only works for the PS2 keyboard, not other keyboards (such as USB keyboards).  If you wish to have a more general keyboard remapping service, use a program like KeyRemap4MacBook, available at: http://pqrs.org/macosx/keyremap4macbook.  I use both techniques.
 
-First of all there are two different kinds of remapping included with this version:
+First of all, there are two different kinds of remapping included with this version:
 
 - Remapping by translating one PS2 scan code into another PS2 scan code.
 - Remapping by changing how PS2 scan codes are mapped into Apple ADB codes.
 
-Each of these options is controlled by a section in the Info.plist located at VoodooPS2Controller.kext/Contents/Info.plist.  If you are looking at the kext from Finder, you can right-click and choose "Show Package Contents."
+Each of these options is controlled by a section in the Info.plist located at VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard/Contents/Info.plist.  If you are looking at the kext from Finder, you can right-click and choose "Show Package Contents."
 
 Of particular interest is this section of Info.plist:
 
@@ -33,4 +33,19 @@ If you wanted to remove any of these mappings, you just remove the lines from th
 
 You can edit the Info.plist with a text editor or a plist editor.  If you use a text editor you must be careful to maintain proper syntax for XML files.  Apple's Xcode development environment includes a plist editor and I'm sure there are other free plist editors available.
 
-This should give you the basic idea... More to come...
+In addition, there is PS2 to ADB mapping available.  This mapping is available in the 'Custom ADB Map' section:
+
+			<key>Custom ADB Map</key>
+			<array>
+				<string>;Items must be strings in the form of scanfrom=adbto</string>
+			</array>
+
+This map is very similar to the 'Custom PS2 Map' except in this case, PS2 scan codes are mapped to ADB codes.  For example, here is a section which would have the effect of mapping the 'World' button to just to the left of the WiFi button on the 4530s keyboard to OS X Launchpad:
+
+			<key>Custom ADB Map</key>
+			<array>
+				<string>;Items must be strings in the form of scanfrom=adbto</string>
+				<string>e032=83</string>
+			</array>
+
+The ADB code for Launchpad is 83.  And the scan code for the 'World' button is e032.  In the debug version of the keyboard driver only, you can generate any ADB code you want. To do so, hold down Alt, then type the ADB code with the numpad number keys (0-9). The resulting code is sent after you release the Alt key. This was how I discovered the ADB code for the Launchpad is 0x83 (Alt-down, 1, 3, 1, Alt-up).
