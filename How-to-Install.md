@@ -1,8 +1,9 @@
-It is important that you follow these instructions as it is not a good idea to have two different ApplePS2Controller.kexts under different names.  Originally the Voodoo code was packaged as ApplePS2Controller.kext as it was based on code originally from Apple.  Newer versions, including this one are called VoodooPS2Controller.kext.
+It is important that you follow these instructions as it is not a good idea to have two different ApplePS2Controller.kexts under different names.  Originally the Voodoo code was packaged as ApplePS2Controller.kext as it was based on code originally from Apple.  Newer versions, including this one, are called VoodooPS2Controller.kext.
 
 In addition, as of version 1.7.4, AppleACPIPS2Nub.kext is integrated into VoodooPS2Controller.kext, and you must remove it.
 
-So here is the instructions:
+So here are the instructions:
+(/System/Library/Extensions is abbreviated to /S/L/E)
 
 - remove /S/L/E/AppleACPIPS2Nub.kext (note: this is only for version 1.7.4 or greater)
 
