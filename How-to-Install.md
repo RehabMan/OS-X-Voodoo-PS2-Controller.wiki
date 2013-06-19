@@ -11,7 +11,7 @@ So here are the instructions:
 - remove /S/L/E/ApplePS2Controller.kext
 
 		sudo rm -rf /System/Library/Extensions/ApplePS2Controller.kext
-- starting with version 1.8.0, ProBook users not using kozlek's branch of FakeSMC may wish to copy the ProBook specific Info.plist files (you are encouraged to use RehabMan's branch of kozlek's FakeSMC, such that this is not necessary).  Assuming your current working directory is where you extracted the distribution archive:
+- For versions 1.8.0, 1.8.1, and 1.8.2, ProBook users not using kozlek's branch of FakeSMC may wish to copy the ProBook specific Info.plist files (you are encouraged to use RehabMan's branch of kozlek's FakeSMC, such that this is not necessary).  Assuming your current working directory is where you extracted the distribution archive:
 
 		cp ./ProBook/Trackpad-Info.plist ./Release/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Trackpad.kext/Contents/Info.plist
 		cp ./ProBook/Keyboard-Info.plist ./Release/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard.kext/Contents/Info.plist
